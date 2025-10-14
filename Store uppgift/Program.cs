@@ -35,26 +35,33 @@ static int köpAntal(int val, int pengar)
     bool rätt = false;
     while (rätt == false)
     {
+        int pris = 0;
         Console.WriteLine("Hur månag vill du köpa?");
         string antal = Console.ReadLine();
+        
         rätt = int.TryParse(antal, out int antalTal);
         if (rätt == true)
         {
-            if (val == 1 && antalTal * 5 <= pengar)
+            if (val == 1)
+            {
+                pris = 5;
+            }
+            else if (val == 2)
+            {
+                pris = 3;
+            }
+            else if (val == 3)
+            {
+                pris = 10;
+            }
+
+            if (antalTal * pris <= pengar)
             {
                 return antalTal;
             }
-            else if (val == 1 && antalTal * 5 > pengar)
+            else
             {
-                Console.WriteLine($"Du har inte råd, du har bara {pengar}kr \n alltså har du bara råd med {pengar / (antalTal * 5)}");
-            }
-            else if (val == 2 && antalTal * 3 <= pengar)
-            {
-                return antalTal;
-            }
-            else if (val == 2 && antalTal * 3 > pengar)
-            {
-                Console.WriteLine($"Du har inte råd, du har bara {pengar}kr \n alltså har du bara råd med {pengar / (antalTal * 5)}");
+                Console.WriteLine($"Du har inte råd, du har bara {pengar}kr \n Alltså har du bara råd med {pengar / (antalTal * 5)}");
             }
         }
         else
