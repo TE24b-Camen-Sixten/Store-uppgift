@@ -1,11 +1,16 @@
-﻿static void start()
+﻿start();
+
+static void start()
 {
     int pengar = 200;
-    int bananer, äpplen, apelsiner = 0;
+    int bananer = 0, äpplen = 0, apelsiner = 0;
 
     Console.WriteLine("Välkommen till affären");
 
-    köpning(köpAntal(köpVal(), pengar), köpVal());
+    int val = köpVal();
+    int antal = köpAntal(val, pengar);
+
+    köpning(antal, val);
 }
 
 static int köpVal()
@@ -21,8 +26,7 @@ static int köpVal()
     }
     else
     {
-        köpVal();
-        return 0;
+        return köpVal();
     }
 }
 
@@ -36,12 +40,33 @@ static int köpAntal(int val, int pengar)
         rätt = int.TryParse(antal, out int antalTal);
         if (rätt == true)
         {
-            return antalTal;
+            if (val == 1 && antalTal * 5 <= pengar)
+            {
+                return antalTal;
+            }
+            else if (val == 1 && antalTal * 5 > pengar)
+            {
+                Console.WriteLine($"Du har inte råd, du har bara {pengar}kr \n alltså har du bara råd med {pengar / (antalTal * 5)}");
+            }
+            else if (val == 2 && antalTal * 3 <= pengar)
+            {
+                return antalTal;
+            }
+            else if (val == 2 && antalTal * 3 > pengar)
+            {
+                Console.WriteLine($"Du har inte råd, du har bara {pengar}kr \n alltså har du bara råd med {pengar / (antalTal * 5)}");
+            }
+        }
+        else
+        {
+            Console.WriteLine("\nMåste vara ett giltigt tal");
         }
     }
+    return 0;
 }
 
 static void köpning(int antal, int val)
 {
-
+    Console.WriteLine("Köpning");
+    Console.ReadLine();
 }
